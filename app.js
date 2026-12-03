@@ -27,4 +27,3 @@ function copyPassword (){
     document.execCommand("copy")
 }
 
-/* i love to write code */
