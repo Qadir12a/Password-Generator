@@ -1,62 +1,249 @@
-*{
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
     margin: 0;
     padding: 0;
-    font-family: 'Poppins', sans-serif;
     box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
-body{
-    background-color: #002339;
-    color: #fff;
-}
-.container{
-    margin: 12%;
-    width: 90%;
-    max-width: 700px;
-}
-.display{
-    width: 100%;
-    margin-top: 50px;
-    margin-bottom: 30px;
-    background: #fff;
-    color: #333;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 26px 20px;
-    border-radius: 5px;
-}
-.container h1{
-    font-weight: 500;
-    font-size: 45px;
-}
-.container h1 span{
-    color: #019f55;
-    border-bottom: 4px solid #019f55;
-    padding-bottom: 7px;
-}
-.display img{
-    width: 30px;
-    cursor: pointer;
-}
-.display input{
-    border: 0;
-    outline: 0;
-    font-size: 24px;
-}
-.container button img{
-    width: 28px;
-    margin-right: 10px;
-}
-.container button{
-    border: 0;
-    outline: 0;
-    background: #019f55;
-    color: #fff;
-    font-size: 22px;
-    font-weight: 300;
+
+body {
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px 26px;
+    padding: 25px;
+    color: #fff;
+    background:
+        radial-gradient(circle at top left, #064e3b 0%, transparent 35%),
+        radial-gradient(circle at bottom right, #063b52 0%, transparent 35%),
+        linear-gradient(135deg, #001522, #002b40, #001522);
+}
+
+/* Main Container */
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding: 45px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    animation: fadeIn 0.8s ease;
+}
+
+/* Heading */
+.container h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.container h1 span {
+    display: inline-block;
+    color: #00e68a;
+    border-bottom: 4px solid #00e68a;
+    padding-bottom: 8px;
+    text-shadow: 0 0 20px rgba(0, 230, 138, 0.25);
+}
+
+/* Password Display */
+.display {
+    width: 100%;
+    margin-top: 40px;
+    margin-bottom: 30px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    transition: 0.3s ease;
+}
+
+.display:focus-within {
+    border-color: #00d982;
+    box-shadow: 0 0 20px rgba(0, 217, 130, 0.2);
+}
+
+/* Input */
+.display input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #123;
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 500;
+}
+
+.display input::placeholder {
+    color: #999;
+    font-weight: 400;
+}
+
+/* Copy Icon */
+.display img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
     cursor: pointer;
+    flex-shrink: 0;
+    transition: 0.3s ease;
+}
+
+.display img:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 5px #00d982);
+}
+
+/* Generate Button */
+.container button {
+    width: fit-content;
+    min-height: 58px;
+    padding: 15px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    background: linear-gradient(135deg, #00e68a, #00a86b);
+    color: #002b25;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 230, 138, 0.2);
+    transition: all 0.3s ease;
+}
+
+.container button img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.container button:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, #35ffad, #00c982);
+    box-shadow: 0 12px 30px rgba(0, 230, 138, 0.35);
+}
+
+.container button:active {
+    transform: scale(0.96);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .container {
+        max-width: 550px;
+        padding: 35px;
+    }
+
+    .display {
+        margin-top: 30px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    body {
+        padding: 18px;
+    }
+
+    .container {
+        padding: 25px 20px;
+        border-radius: 18px;
+    }
+
+    .container h1 {
+        font-size: 30px;
+        letter-spacing: -0.5px;
+    }
+
+    .container h1 span {
+        border-bottom-width: 3px;
+        padding-bottom: 5px;
+    }
+
+    .display {
+        margin-top: 30px;
+        margin-bottom: 25px;
+        padding: 16px;
+        border-radius: 11px;
+        gap: 10px;
+    }
+
+    .display input {
+        font-size: 16px;
+    }
+
+    .display img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .container button {
+        width: 100%;
+        min-height: 52px;
+        padding: 13px 15px;
+        font-size: 16px;
+        border-radius: 10px;
+    }
+
+    .container button img {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 320px) {
+    .container {
+        padding: 22px 15px;
+    }
+
+    .container h1 {
+        font-size: 25px;
+    }
+
+    .display {
+        padding: 13px;
+    }
+
+    .container button {
+        font-size: 14px;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
